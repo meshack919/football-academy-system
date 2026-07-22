@@ -1,0 +1,4 @@
+# Deny all direct web access to application source outside /public.
+# On shared hosting where the whole project folder is exposed, this file
+# stops config/, core/, classes/, database/, docs/ from being downloadable.
+Require all denied

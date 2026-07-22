@@ -1,0 +1,23 @@
+# Football Academy Graduate Management & Recruitment System
+# Place the contents of /public as your web server document root
+# (e.g. Apache VirtualHost DocumentRoot -> .../football-academy-system/public)
+
+Options -Indexes
+DirectoryIndex index.php
+
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "DENY"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# Never serve raw uploads as executable PHP.
+<FilesMatch "\.(php|phtml)$">
+    <If "%{REQUEST_URI} =~ m#^/uploads/#">
+        Require all denied
+    </If>
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+</IfModule>
